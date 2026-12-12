@@ -3,7 +3,7 @@ name: Build Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: [main]
 
 jobs:
   build:
@@ -20,10 +20,15 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Extract project
+        run: |
+          unzip -q BilimClassSchoolHub-Android-Project-with-Cloud-Build.zip -d extracted
+
       - name: Build APK
+        working-directory: extracted/BilimClassSchoolHub
         run: gradle :app:assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
           name: BilimClass-School-Hub-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/BilimClassSchoolHub/app/build/outputs/apk/debug/app-debug.apk
